@@ -3,191 +3,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#151d18">
+<meta name="theme-color" content="#1f3b2e">
 <title>Семейный новогодний журнал</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:ital,wght@0,300..700;1,300..700&display=swap');
+
+/* локальные файлы — приоритетнее; если их нет, сработает Google Fonts */
+@font-face{font-family:'Great Vibes';src:url('GreatVibes-Regular.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'Jost';src:url('Jost.ttf') format('truetype');font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Jost';src:url('Jost-Italic.ttf') format('truetype');font-weight:300 700;font-style:italic;font-display:swap}
+
 :root{
-  --ink:#1d1c19;
-  --paper:#f7f3ea;
-  --red:#8e1f30;
-  --green:#2f4437;
-  --gold:#a98d55;
-  --bg:#151d18;
+  --green:#1f3b2e;
+  --wine:#7a1f2b;
+  --cream:#f2e4d1;
+  --brown:#8b4e2f;
+  --paper:#f2e4d1;
+  --ink:#1f3b2e;
 }
 *{box-sizing:border-box}
-html{background:#121914}
+html{background:#162b21}
 body{
-  margin:0;color:var(--ink);font-family:Manrope,Arial,sans-serif;
-  background-color:#151d18;
+  margin:0;color:var(--ink);
+  font-family:'Jost',system-ui,Arial,sans-serif;
+  background-color:var(--green);
   background-image:
-    radial-gradient(1200px 800px at 50% -10%, rgba(181,155,104,.12), transparent 60%),
-    linear-gradient(180deg, rgba(10,14,11,.55), rgba(10,14,11,.8) 60%, rgba(10,14,11,.92)),
+    radial-gradient(1000px 620px at 12% -5%, rgba(122,31,43,.42), transparent 62%),
+    radial-gradient(900px 620px at 90% 105%, rgba(139,78,47,.32), transparent 62%),
+    radial-gradient(700px 500px at 50% 40%, rgba(242,228,209,.07), transparent 70%),
+    linear-gradient(180deg, rgba(31,59,46,.45), rgba(22,43,33,.88) 65%, rgba(22,43,33,.95)),
     url('Изображение 119.jpeg');
-  background-size:auto, auto, cover;
-  background-position:center top, center, center;
-  background-attachment:fixed, fixed, fixed;
+  background-size:auto,auto,auto,auto,cover;
+  background-position:center,center,center,center,center top;
+  background-attachment:fixed;
   background-repeat:no-repeat;
 }
 button{font:inherit;cursor:pointer}
-.toolbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:13px 16px;background:rgba(12,17,14,.86);backdrop-filter:blur(8px);color:#f3ecdc;border-bottom:1px solid #b59b6840;box-shadow:0 6px 24px #0006}
-.toolbar button{border:1px solid #b59b6855;background:#ffffff0d;color:#f3ecdc;border-radius:2px;padding:10px 18px;letter-spacing:.08em;text-transform:uppercase;font-size:11px;transition:.25s}
-.toolbar button:hover{background:#b59b6822;border-color:#b59b68aa}
+
+/* ================= ТУЛБАР ================= */
+.toolbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  gap:10px;flex-wrap:wrap;padding:13px 16px;
+  background:rgba(22,43,33,.9);backdrop-filter:blur(10px);
+  color:var(--cream);border-bottom:1px solid rgba(242,228,209,.18);
+  box-shadow:0 8px 28px rgba(0,0,0,.45);
+}
+.toolbar .brand{
+  font-family:'Great Vibes',cursive;font-size:24px;line-height:1;
+  margin-right:14px;color:var(--cream);
+}
+.toolbar button{
+  border:1px solid rgba(242,228,209,.3);background:rgba(242,228,209,.06);
+  color:var(--cream);border-radius:2px;padding:10px 18px;
+  letter-spacing:.16em;text-transform:uppercase;font-size:10.5px;font-weight:500;
+  transition:.22s;
+}
+.toolbar button:hover{background:rgba(242,228,209,.14);border-color:rgba(242,228,209,.6)}
 .toolbar button:disabled{opacity:.55;cursor:progress}
-.toolbar .brand{font-family:'Playfair Display',serif;letter-spacing:.14em;margin-right:14px;font-size:12px;text-transform:uppercase;color:#e9dfc7}
-.toolbar .primary{background:var(--red);border-color:#ffffff40;color:#fff}
-.toolbar .primary:hover{background:#a52739}
+.toolbar .primary{background:var(--wine);border-color:rgba(242,228,209,.35)}
+.toolbar .primary:hover{background:#92263a}
+
+/* ================= СЦЕНА / КНИГА ================= */
 .stage{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-content:center;padding:26px 12px 34px}
-.book{width:min(1120px,96vw);height:min(78vh,760px);min-height:490px;position:relative;perspective:2200px;filter:drop-shadow(0 26px 40px #0008)}
+.book{width:min(1120px,96vw);height:min(78vh,760px);min-height:490px;position:relative;perspective:2200px;filter:drop-shadow(0 30px 46px rgba(0,0,0,.55))}
 
 /* ---------- ПЕРЕЛИСТЫВАНИЕ ---------- */
 .spread{height:100%;width:100%;display:grid;grid-template-columns:1fr 1fr;position:absolute;inset:0;transform-origin:left center;transition:opacity .35s ease;will-change:transform,opacity}
 .spread.hidden{opacity:0;pointer-events:none}
 .spread.flip-out{animation:flipOut .86s cubic-bezier(.4,.05,.22,1) both;transform-origin:left center;backface-visibility:hidden}
 .spread.flip-in{animation:flipIn .86s cubic-bezier(.4,.05,.22,1) both;transform-origin:left center;backface-visibility:hidden}
-@keyframes flipOut{
-  0%{transform:rotateY(0deg);opacity:1}
-  55%{opacity:.92}
-  100%{transform:rotateY(-172deg);opacity:0}
-}
-@keyframes flipIn{
-  0%{transform:rotateY(-172deg);opacity:0}
-  45%{opacity:.92}
-  100%{transform:rotateY(0deg);opacity:1}
-}
+@keyframes flipOut{0%{transform:rotateY(0);opacity:1}55%{opacity:.92}100%{transform:rotateY(-172deg);opacity:0}}
+@keyframes flipIn{0%{transform:rotateY(-172deg);opacity:0}45%{opacity:.92}100%{transform:rotateY(0);opacity:1}}
 @media (prefers-reduced-motion: reduce){
   .spread.flip-out,.spread.flip-in{animation:none!important}
   .spread{transition:opacity .2s}
 }
 .spread > .page:only-child{grid-column:1/-1}
 
-/* ---------- СТРАНИЦА ---------- */
-.page{position:relative;overflow:hidden;background:var(--paper);padding:clamp(20px,3vw,44px);min-width:0;box-shadow:inset 0 0 26px #4d3b240f}
-.page.left{border-right:1px solid #d8d2c4}
-.page.right{border-left:1px solid #fff;box-shadow:inset 14px 0 24px #4d3b240a}
-.page:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#fff4,transparent 32%,#5a493009)}
-.page-no{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;color:#8b867a;letter-spacing:.2em}
+/* ================= СТРАНИЦА ================= */
+.page{
+  position:relative;overflow:hidden;background:var(--paper);color:var(--ink);
+  padding:clamp(20px,3vw,44px);min-width:0;
+  box-shadow:inset 0 0 30px rgba(139,78,47,.08);
+}
+.page.left{border-right:1px solid rgba(31,59,46,.22)}
+.page.right{border-left:1px solid rgba(255,255,255,.4);box-shadow:inset 16px 0 26px rgba(139,78,47,.06)}
+.page:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.28),transparent 32%,rgba(139,78,47,.07));
+}
+.page-no{
+  position:absolute;bottom:14px;left:0;right:0;text-align:center;
+  font-family:'Great Vibes',cursive;font-size:17px;color:var(--brown);
+  letter-spacing:.06em;opacity:.85;
+}
 
-/* ---------- ТИПОГРАФИКА ---------- */
-.masthead{font-family:'Playfair Display',serif;font-weight:800;text-align:center;font-size:clamp(25px,3.3vw,46px);line-height:1;letter-spacing:.08em;border-top:1px solid var(--ink);border-bottom:3px double var(--ink);padding:10px 0 12px;margin-bottom:6px}
-.kicker{display:flex;justify-content:space-between;gap:10px;font-size:8.5px;font-weight:600;text-transform:uppercase;letter-spacing:.2em;border-top:1px solid #1d1c1966;border-bottom:1px solid #1d1c1966;padding:6px 0;margin-bottom:14px;color:#4a4740}
+/* ================= ТИПОГРАФИКА ================= */
+.masthead{
+  font-family:'Great Vibes',cursive;text-align:center;
+  font-size:clamp(30px,4.2vw,58px);line-height:1;color:var(--green);
+  border-top:2px solid var(--green);border-bottom:3px double var(--green);
+  padding:6px 0 10px;margin-bottom:10px;
+}
+.kicker{
+  display:flex;justify-content:space-between;gap:10px;
+  font-size:8.5px;font-weight:500;text-transform:uppercase;letter-spacing:.24em;
+  border-top:1px solid rgba(31,59,46,.4);border-bottom:1px solid rgba(31,59,46,.4);
+  padding:6px 0;margin-bottom:16px;color:var(--brown);
+}
 h1,h2,h3,p{margin-top:0}
-h1,h2,h3{font-family:'Playfair Display',serif}
-h2{font-size:clamp(22px,2.7vw,37px);line-height:1.02;font-weight:700;letter-spacing:-.015em;margin-bottom:12px}
-h3{font-size:16.5px;line-height:1.14;font-weight:600;letter-spacing:.005em;margin-bottom:7px}
-p{font-size:clamp(11px,1vw,13.5px);line-height:1.55;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
-.small{font-size:10px;line-height:1.45;text-align:left}
-.rule{height:1px;background:#1d1c1940;margin:14px 0}
-.dropcap::first-letter{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:3.4em;line-height:.72;float:left;padding:7px 10px 0 0;color:var(--red)}
-.lede{font-size:clamp(12.5px,1.15vw,15.5px);line-height:1.5;font-weight:500;color:#3a3b42}
-.pullquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(21px,2.6vw,34px);line-height:1.14;text-align:center;padding:14px 8px;margin:12px 0;color:var(--red);border-top:1px solid #1d1c1930;border-bottom:1px solid #1d1c1930}
+h1,h2,h3{font-family:'Jost',sans-serif}
+h2{
+  font-size:clamp(21px,2.5vw,34px);line-height:1.06;font-weight:600;
+  letter-spacing:-.02em;margin-bottom:12px;color:var(--green);
+}
+h3{
+  font-size:15px;line-height:1.18;font-weight:600;
+  letter-spacing:.01em;margin-bottom:7px;color:var(--wine);
+}
+p{
+  font-size:clamp(11px,1vw,13.5px);line-height:1.58;font-weight:400;
+  text-align:justify;hyphens:auto;-webkit-hyphens:auto;
+}
+.small{font-size:10px;line-height:1.5;text-align:left}
+.rule{height:1px;background:rgba(31,59,46,.28);margin:14px 0}
+
+.dropcap::first-letter{
+  font-family:'Great Vibes',cursive;font-weight:400;font-size:4.2em;
+  line-height:.72;float:left;padding:10px 10px 0 0;color:var(--wine);
+}
+.lede{font-size:clamp(12.5px,1.15vw,15.5px);line-height:1.5;font-weight:400;color:#2b4c3b}
+
+.pullquote{
+  font-family:'Great Vibes',cursive;font-size:clamp(26px,3.2vw,42px);
+  line-height:1.12;text-align:center;padding:10px 8px 14px;margin:12px 0;
+  color:var(--wine);
+  border-top:1px solid rgba(31,59,46,.3);border-bottom:1px solid rgba(31,59,46,.3);
+}
 .list{padding-left:17px;font-size:12px;line-height:1.7;text-align:left}
+
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:0}
 .columns > div{padding-right:14px}
-.columns > div + div{border-left:1px solid #d8d2c4;padding-left:14px;padding-right:0}
-.story{border-top:1px solid #1d1c1940;padding-top:10px;margin-top:12px}
+.columns > div + div{border-left:1px solid rgba(31,59,46,.22);padding-left:14px;padding-right:0}
+.story{border-top:1px solid rgba(31,59,46,.28);padding-top:10px;margin-top:12px}
 
-/* ---------- ОБЛОЖКА ---------- */
+/* ================= ОБЛОЖКА ================= */
 .cover{background:var(--paper);display:flex;flex-direction:column}
-.cover .masthead{font-size:clamp(22px,3.2vw,42px);letter-spacing:.12em;border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
-.cover-title{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(30px,4.6vw,62px);text-align:center;line-height:.9;margin:14px 0 12px;letter-spacing:-.02em;text-transform:uppercase}
-.cover-art{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:4px 0}
-.cover-photo{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;filter:none}
-.cover-bottom{display:flex;justify-content:space-between;align-items:end;padding-top:10px;border-top:1px solid #1d1c1940;margin-top:8px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12.5px;letter-spacing:.06em;color:#4a4740}
+.cover .masthead{font-size:clamp(28px,4vw,54px)}
+.cover-title{
+  font-family:'Great Vibes',cursive;font-weight:400;
+  font-size:clamp(42px,7.2vw,96px);text-align:center;line-height:.86;
+  margin:6px 0 14px;color:var(--wine);
+}
+.cover-rule{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--brown)}
+.cover-rule:before,.cover-rule:after{content:"";flex:1;height:1px;background:rgba(31,59,46,.35)}
+.cover-rule span{font-size:8.5px;text-transform:uppercase;letter-spacing:.3em;font-weight:500}
+.cover-art{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:2px 0}
+.cover-photo{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.cover-bottom{
+  display:flex;justify-content:space-between;align-items:end;
+  padding-top:10px;margin-top:8px;border-top:1px solid rgba(31,59,46,.35);
+  font-family:'Jost',sans-serif;font-style:italic;font-size:12px;
+  letter-spacing:.04em;color:var(--brown);
+}
 
-/* ---------- ФОТО ---------- */
-.photo{width:100%;height:34%;min-height:100px;object-fit:cover;display:block;background:#d8d5cf;filter:none}
-.bw{filter:grayscale(100%) contrast(1.02)}
-.placeholder{background:linear-gradient(135deg,#d7d2c8,#f1eee8 45%,#a7b2a5);position:relative;overflow:hidden}
-.photo-label,figcaption{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:11px;letter-spacing:.04em;color:#7a7468;margin:6px 0 12px;text-align:left;text-transform:none}
+/* ================= ФОТО (всё в цвете) ================= */
+.photo{width:100%;height:34%;min-height:100px;object-fit:cover;display:block;background:#d9cdb9;filter:none}
+.photo-label,figcaption{
+  font-family:'Jost',sans-serif;font-style:italic;font-weight:400;
+  font-size:11px;letter-spacing:.02em;color:var(--brown);
+  margin:6px 0 12px;text-align:left;
+}
 .moments-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0 10px}
 .moments-grid figure{margin:0}
-.moments-grid img{width:100%;height:clamp(108px,17vh,150px);object-fit:cover;display:block;background:#d8d5cf}
+.moments-grid img{width:100%;height:clamp(108px,17vh,150px);object-fit:cover;display:block;background:#d9cdb9;filter:none}
 .moments-grid figcaption{margin:3px 0 0;font-size:10px}
 .grid-photos{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
-.grid-photos img{width:100%;height:clamp(108px,18vh,150px);object-fit:cover;display:block;background:#d8d5cf}
+.grid-photos img{width:100%;height:clamp(108px,18vh,150px);object-fit:cover;display:block;background:#d9cdb9;filter:none}
 
-/* ---------- ТЁМНЫЕ РАЗВОРОТЫ ---------- */
-.page--forest{background:#24352b;color:#f1ede1}
-.page--forest:after{background:linear-gradient(135deg,#ffffff08,transparent 40%,#00000030)}
-.page--forest h2,.page--forest h3,.page--forest b{color:#f7f3e6}
-.page--forest .kicker{border-color:#f7f3e640;color:#d8d2c0}
-.page--forest .story{border-color:#ffffff26}
-.page--forest .pullquote{color:var(--gold);border-color:#ffffff26}
-.page--forest .page-no{color:#c9c3b0}
-.page--forest .lede{color:#e9e4d6}
-.page--forest .toc-item{border-color:#ffffff20}
+/* ================= ТЁМНЫЕ РАЗВОРОТЫ ================= */
+.page--forest{background:var(--green);color:var(--cream)}
+.page--forest:after{background:linear-gradient(135deg,rgba(242,228,209,.05),transparent 42%,rgba(0,0,0,.22))}
+.page--forest h2,.page--forest h3{color:var(--cream)}
+.page--forest .kicker{border-color:rgba(242,228,209,.3);color:#e3c8a6}
+.page--forest .story{border-color:rgba(242,228,209,.22)}
+.page--forest .pullquote{color:#e6c39a;border-color:rgba(242,228,209,.25)}
+.page--forest .page-no{color:#cbb08b}
+.page--forest .lede{color:#e8dcc9}
+.page--forest p{color:#eee3d2}
 
-.page--wine{background:#6f1a2a;color:#fdf1e7}
-.page--wine:after{background:linear-gradient(135deg,#ffffff10,transparent 45%,#00000033)}
-.page--wine h2,.page--wine h3,.page--wine b{color:#fff7ec}
-.page--wine .kicker{border-color:#ffffff40;color:#f0d9c8}
-.page--wine .page-no{color:#eecdb8}
-.page--wine .small{color:#f6ddcd}
-.page--wine .recipe{border-color:#ffffff45;background:#ffffff0d}
+.page--wine{background:var(--wine);color:var(--cream)}
+.page--wine:after{background:linear-gradient(135deg,rgba(255,255,255,.07),transparent 46%,rgba(0,0,0,.25))}
+.page--wine h2,.page--wine h3{color:var(--cream)}
+.page--wine .kicker{border-color:rgba(242,228,209,.35);color:#efd6bd}
+.page--wine .page-no{color:#e6c4a8}
+.page--wine .small{color:#f0dcc6}
+.page--wine p{color:#f6e7d6}
+.page--wine .recipe{border-color:rgba(242,228,209,.42);background:rgba(242,228,209,.07)}
 
-/* ---------- СТАТИСТИКА ---------- */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px;text-align:center;border-top:1px solid #1d1c1940;border-bottom:1px solid #1d1c1940;padding:10px 0}
-.stats .num{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(22px,2.8vw,36px);line-height:1;display:block;color:var(--red)}
-.stats .cap{font-size:8px;text-transform:uppercase;letter-spacing:.16em;opacity:.7;display:block;margin-top:4px}
+/* ================= СТАТИСТИКА ================= */
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 6px;text-align:center;
+  border-top:1px solid rgba(31,59,46,.3);border-bottom:1px solid rgba(31,59,46,.3);padding:8px 0;
+}
+.stats .num{font-family:'Great Vibes',cursive;font-size:clamp(30px,3.6vw,48px);line-height:.9;display:block;color:var(--wine)}
+.stats .cap{font-size:8px;text-transform:uppercase;letter-spacing:.2em;color:var(--brown);display:block;margin-top:6px;font-weight:500}
+
 .factgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
-.fact{background:#ffffff10;border:1px solid #ffffff2a;padding:10px 11px}
-.fact b{display:block;font-family:'Playfair Display',serif;font-size:22px;line-height:1;color:var(--gold);margin-bottom:3px}
-.fact span{font-size:9.5px;line-height:1.35;display:block;text-align:left}
+.fact{background:rgba(242,228,209,.07);border:1px solid rgba(242,228,209,.22);padding:10px 11px}
+.fact b{display:block;font-family:'Great Vibes',cursive;font-weight:400;font-size:34px;line-height:.85;color:#e6c39a;margin-bottom:4px}
+.fact span{font-size:9.5px;line-height:1.4;display:block;text-align:left;color:#e8dcc9}
 
-/* ---------- СОДЕРЖАНИЕ ---------- */
+/* ================= СОДЕРЖАНИЕ ================= */
 .toc{margin-top:6px}
-.toc-item{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid #ffffff20}
-.toc-item .n{font-family:'Playfair Display',serif;font-size:19px;line-height:1;color:var(--gold)}
-.toc-item h3{margin:0;font-size:13.5px}
-.toc-item p{margin:2px 0 0;font-size:9.5px;opacity:.78;text-align:left}
+.toc-item{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid rgba(242,228,209,.2)}
+.toc-item .n{font-family:'Great Vibes',cursive;font-size:24px;line-height:.8;color:#e6c39a}
+.toc-item h3{margin:0;font-size:13.5px;color:var(--cream)}
+.toc-item p{margin:2px 0 0;font-size:9.5px;opacity:.8;text-align:left;color:#e8dcc9}
 
-/* ---------- ТАЙМЛАЙН ---------- */
-.timeline{position:relative;margin:8px 0 0 6px;padding-left:20px;border-left:2px solid var(--red)}
+/* ================= ТАЙМЛАЙН ================= */
+.timeline{position:relative;margin:8px 0 0 6px;padding-left:20px;border-left:2px solid var(--wine)}
 .timeline .tl{position:relative;margin-bottom:12px}
-.timeline .tl:before{content:"";position:absolute;left:-28px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--paper)}
-.timeline h3{margin:0 0 3px;font-size:14px}
+.timeline .tl:before{content:"";position:absolute;left:-28px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--wine);box-shadow:0 0 0 3px var(--paper)}
+.timeline h3{margin:0 0 3px;font-size:13.5px}
 .timeline p{margin:0;font-size:11px;line-height:1.45;text-align:left}
 
-/* ---------- ВОПРОС-ОТВЕТ ---------- */
-.qa .q{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--red);margin:11px 0 2px;line-height:1.2;text-align:left}
+/* ================= ВОПРОС-ОТВЕТ ================= */
+.qa .q{font-family:'Jost',sans-serif;font-style:italic;font-size:13px;color:var(--wine);margin:11px 0 2px;line-height:1.25;text-align:left}
 .qa .a{margin:0;font-size:11px;line-height:1.45;text-align:left}
 
-/* ---------- РЕЦЕПТ ---------- */
-.recipe{border:1px solid #ffffff45;padding:11px 13px;margin:8px 0 6px;background:#ffffff0d}
+/* ================= РЕЦЕПТ ================= */
+.recipe{border:1px solid rgba(242,228,209,.42);padding:11px 13px;margin:8px 0 6px;background:rgba(242,228,209,.07)}
 .recipe ul{padding-left:16px;font-size:10px;line-height:1.5;margin:3px 0 6px;text-align:left}
 .steps{counter-reset:s;list-style:none;padding:0;margin:4px 0 0}
-.steps li{counter-increment:s;position:relative;padding-left:22px;margin-bottom:6px;font-size:10px;line-height:1.35;text-align:left}
-.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--gold);color:#2b2b2b;font-size:9px;font-weight:700;display:grid;place-items:center}
-.recipe-photo{height:30%;min-height:118px;object-fit:cover;display:block;margin-top:8px}
+.steps li{counter-increment:s;position:relative;padding-left:22px;margin-bottom:6px;font-size:10px;line-height:1.4;text-align:left}
+.steps li:before{
+  content:counter(s);position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;
+  background:var(--cream);color:var(--wine);font-family:'Jost',sans-serif;
+  font-size:9px;font-weight:600;display:grid;place-items:center;
+}
+.recipe-photo{height:30%;min-height:118px;object-fit:cover;display:block;margin-top:8px;filter:none}
 
-/* ---------- КАЛЕНДАРЬ ---------- */
+/* ================= КАЛЕНДАРЬ ================= */
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:12px 0}
-.calendar span{padding:6px 0;background:#eae5d9;font-size:10.5px}
-.calendar .marked{background:var(--red);color:white;border-radius:50%}
-.finis{margin-top:16px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;letter-spacing:.35em;color:#8a8478;text-transform:uppercase}
+.calendar span{padding:6px 0;background:rgba(139,78,47,.12);font-size:10.5px;color:var(--green)}
+.calendar .marked{background:var(--wine);color:var(--cream);border-radius:50%}
+.finis{
+  margin-top:16px;text-align:center;font-family:'Great Vibes',cursive;
+  font-size:26px;color:var(--brown);
+}
 
-/* ---------- НАВИГАЦИЯ ---------- */
-.nav{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:46px;height:46px;border:0;border-radius:50%;background:#f7f3ea;color:#1d1c19;box-shadow:0 4px 16px #0006;font-size:24px;transition:.2s}
-.nav:hover:not(:disabled){background:#fff}
-.nav:disabled{opacity:.25;cursor:default}
+/* ================= НАВИГАЦИЯ ================= */
+.nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:10;
+  width:46px;height:46px;border:0;border-radius:50%;
+  background:var(--cream);color:var(--green);
+  box-shadow:0 6px 20px rgba(0,0,0,.4);font-size:24px;transition:.2s;
+}
+.nav:hover:not(:disabled){background:#fff8ec}
+.nav:disabled{opacity:.28;cursor:default}
 #prev{left:-22px}#next{right:-22px}
-.counter{position:absolute;bottom:-28px;left:0;right:0;text-align:center;color:#e6dcc3;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-.hint{color:#b9b2a2;font-size:11px;text-align:center;margin-top:12px;padding:0 14px;letter-spacing:.04em}
+.counter{
+  position:absolute;bottom:-30px;left:0;right:0;text-align:center;
+  color:#e6d7bf;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+}
+.hint{color:#c6b394;font-size:11px;text-align:center;margin-top:12px;padding:0 14px;letter-spacing:.05em}
 
-/* ---------- КРОССВОРД ---------- */
+/* ================= КРОССВОРД ================= */
 .cw-wrap{display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:start;margin-top:4px}
 .cw-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;width:210px}
 .cw-cell{aspect-ratio:1/1;border-radius:1px;background:transparent}
-.cw-cell.ltr{background:#fff;border:1px solid #1d1c1955;position:relative}
-.cw-num{position:absolute;top:-1px;left:2px;font-size:7px;font-weight:700;color:var(--red);line-height:1.4}
-.cw-clues{font-size:9.5px;line-height:1.4;color:#33343a}
+.cw-cell.ltr{background:#fbf3e6;border:1px solid rgba(31,59,46,.5);position:relative}
+.cw-num{position:absolute;top:-1px;left:2px;font-size:7px;font-weight:600;color:var(--wine);line-height:1.4}
+.cw-clues{font-size:9.5px;line-height:1.4;color:#2f4a3b}
 .cw-group{margin-bottom:8px}
-.cw-group b{display:block;font-family:'Playfair Display',serif;font-size:11.5px;margin:0 0 3px;color:var(--ink);border-bottom:1px solid #1d1c1930;padding-bottom:2px;letter-spacing:.04em}
+.cw-group b{
+  display:block;font-family:'Jost',sans-serif;font-size:10.5px;font-weight:600;
+  margin:0 0 3px;color:var(--wine);border-bottom:1px solid rgba(31,59,46,.28);
+  padding-bottom:2px;letter-spacing:.14em;text-transform:uppercase;
+}
 .cw-clues p{margin:0 0 4px;text-align:left}
-.cw-clues p span{font-weight:700;color:var(--red)}
-.cw-clues i{color:#8a8a8a;font-style:normal}
+.cw-clues p span{font-weight:600;color:var(--wine)}
+.cw-clues i{color:#8b8b7d;font-style:normal}
 
+/* ================= АДАПТИВ ================= */
 @media(max-width:700px){
  .stage{padding:18px 10px 36px;min-height:calc(100vh - 130px)}
  .book{height:72vh;min-height:540px;width:min(520px,96vw)}
@@ -197,37 +296,46 @@ p{font-size:clamp(11px,1vw,13.5px);line-height:1.55;text-align:justify;hyphens:a
  .page{padding:22px}
  #prev{left:-7px}#next{right:-7px}
  .nav{width:38px;height:38px}
- .toolbar .brand{width:100%;text-align:center;margin:0}
+ .toolbar .brand{width:100%;text-align:center;margin:0;font-size:22px}
  .toolbar{gap:7px;padding:10px}
- .toolbar button{padding:8px 12px;font-size:10px}
+ .toolbar button{padding:8px 12px;font-size:9.5px}
  .cw-wrap{grid-template-columns:160px 1fr;gap:9px}
  .cw-grid{width:160px}
  .moments-grid img{height:118px}
  .grid-photos img{height:118px}
- .cover-title{font-size:clamp(26px,9vw,42px)}
+ .cover-title{font-size:clamp(40px,13vw,66px)}
  .columns{grid-template-columns:1fr}
  .columns > div{padding-right:0}
- .columns > div + div{border-left:0;padding-left:0;border-top:1px solid #d8d2c4;padding-top:10px;margin-top:10px}
+ .columns > div + div{border-left:0;padding-left:0;border-top:1px solid rgba(31,59,46,.22);padding-top:10px;margin-top:10px}
 }
 
-/* ---------- ЭКСПОРТ В PDF (постранично) ---------- */
+/* ================= ЭКСПОРТ PDF ================= */
 body.exporting .book{width:1120px!important;height:auto!important;min-height:0!important;filter:none!important;perspective:none!important;margin:0 auto}
-body.exporting .spread{position:relative!important;inset:auto!important;opacity:1!important;pointer-events:auto!important;transform:none!important;animation:none!important;width:1120px!important;height:760px!important;display:grid!important;grid-template-columns:1fr 1fr!important;box-shadow:none!important}
+body.exporting .spread{
+  position:relative!important;inset:auto!important;opacity:1!important;pointer-events:auto!important;
+  transform:none!important;animation:none!important;
+  width:1120px!important;height:760px!important;display:grid!important;grid-template-columns:1fr 1fr!important;
+  box-shadow:none!important;
+}
 body.exporting .spread > .page{height:760px!important}
 body.exporting .nav,body.exporting .counter{display:none!important}
 body.exporting .page{padding:36px!important}
 body.exporting .moments-grid img{height:140px!important}
 body.exporting .grid-photos img{height:140px!important}
-body.exporting .page.left{border-right:1px solid #d8d2c4!important}
-body.exporting .page.right{border-left:1px solid #fff!important}
+body.exporting .page.left{border-right:1px solid rgba(31,59,46,.22)!important}
+body.exporting .page.right{border-left:1px solid rgba(255,255,255,.4)!important}
 
 @media print{
  @page{size:A4 landscape;margin:0}
- body{background:white!important;background-image:none!important}
+ body{background:#f2e4d1!important;background-image:none!important}
  .toolbar,.nav,.counter,.hint{display:none!important}
  .stage{display:block;padding:0;min-height:0}
  .book{width:100%;height:auto;min-height:0;filter:none;perspective:none}
- .spread,.spread.hidden{position:relative;display:grid;grid-template-columns:1fr 1fr;opacity:1!important;pointer-events:auto;transform:none!important;animation:none!important;width:100%;height:210mm;page-break-after:always;break-after:page;box-shadow:none}
+ .spread,.spread.hidden{
+   position:relative;display:grid;grid-template-columns:1fr 1fr;
+   opacity:1!important;pointer-events:auto;transform:none!important;animation:none!important;
+   width:100%;height:210mm;page-break-after:always;break-after:page;box-shadow:none;
+ }
  .spread.last{page-break-after:auto;break-after:auto}
  .page{padding:12mm;box-shadow:none}
  .page-no{bottom:5mm}
@@ -238,7 +346,7 @@ body.exporting .page.right{border-left:1px solid #fff!important}
 <header class="toolbar">
   <div class="brand">Семейный новогодний журнал</div>
   <button id="openFull">Открыть полностью</button>
-  <button id="pdfBtn" class="primary" title="Собрать и скачать готовый PDF постранично">⬇ Скачать PDF</button>
+  <button id="pdfBtn" class="primary" title="Собрать и скачать PDF постранично">⬇ Скачать PDF</button>
   <button id="printBtn" title="Открыть окно печати">Печать</button>
 </header>
 <main class="stage">
@@ -253,6 +361,7 @@ body.exporting .page.right{border-left:1px solid #fff!important}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
 /* ================= КРОССВОРД ================= */
+/* null — пусто; {n:k} — буквенная клетка с номером; {} — буквенная клетка */
 const CW = [
   [null,null,null,null,null,null,null,null],
   [null,null,{n:1},null,null,null,{n:2},null],
@@ -287,23 +396,24 @@ const pages = [
 /* 01 — ОБЛОЖКА */
 `<section class="page left cover">
   <div class="kicker"><span>Специальный семейный выпуск</span><span>31 декабря 2026</span></div>
-  <div class="masthead">СЕМЕЙНЫЕ ИЗВЕСТИЯ</div>
+  <div class="masthead">Семейные известия</div>
   <div class="cover-title">Новогодний<br>вестник</div>
+  <div class="cover-rule"><span>Для самых близких</span></div>
   <div class="cover-art">
     <img class="cover-photo" src="Изображение 107.jpeg" alt="Главное семейное фото">
   </div>
-  <div class="cover-bottom"><span>Для самых близких</span><span>Выпуск № 01 · 2027</span></div>
+  <div class="cover-bottom"><span>Читайте всей семьёй</span><span>Выпуск № 01 · 2027</span></div>
   <div class="page-no">01</div>
 </section>`,
 
 /* 02 — ОТ РЕДАКЦИИ */
 `<section class="page right">
-  <div class="masthead">СЕМЕЙНЫЕ ИЗВЕСТИЯ</div>
+  <div class="masthead">Семейные известия</div>
   <div class="kicker"><span>От редакции</span><span>Новогодний выпуск</span></div>
   <h2>Дорогие наши!</h2>
   <p class="dropcap lede">Этот выпуск мы создали специально для вас — людей, с которыми связаны самые тёплые воспоминания, важные события и простые радости каждого дня.</p>
   <p>Пусть на этих страницах найдётся место нашим семейным историям, любимым традициям, смешным случаям и мечтам, которые мы обязательно осуществим вместе.</p>
-  <div class="pullquote">«Самое ценное —<br>быть рядом»</div>
+  <div class="pullquote">«Самое ценное — быть рядом»</div>
   <p>Спасибо, что наполняете наш дом заботой, смехом и ощущением, что куда бы ни занесла жизнь, у нас всегда есть место, где нас ждут.</p>
   <div class="stats">
     <div><span class="num">365</span><span class="cap">дней вместе</span></div>
@@ -338,9 +448,9 @@ const pages = [
   <h2>Наш год — в моментах</h2>
   <div class="moments-grid">
     <figure><img src="Изображение 111.jpeg" alt="Момент года 1"><figcaption>Зимние прогулки</figcaption></figure>
-    <figure><img class="bw" src="Изображение 110.jpeg" alt="Момент года 2"><figcaption>Праздник вместе</figcaption></figure>
+    <figure><img src="Изображение 110.jpeg" alt="Момент года 2"><figcaption>Праздник вместе</figcaption></figure>
     <figure><img src="Изображение 109.jpeg" alt="Момент года 3"><figcaption>Домашние вечера</figcaption></figure>
-    <figure><img class="bw" src="Изображение 108.jpeg" alt="Момент года 4"><figcaption>Маленькие победы</figcaption></figure>
+    <figure><img src="Изображение 108.jpeg" alt="Момент года 4"><figcaption>Маленькие победы</figcaption></figure>
   </div>
   <div class="columns">
     <div><h3>Что запомним</h3><p>Большие события и маленькие поводы для радости: поездки, праздники, новые начинания и вечера, когда никто никуда не спешил.</p></div>
@@ -350,23 +460,23 @@ const pages = [
   <div class="page-no">04</div>
 </section>`,
 
-/* 05 — ГАЛЕРЕЯ (4 фото) */
+/* 05 — ГАЛЕРЕЯ (4 фото, все в цвете) */
 `<section class="page left">
   <div class="kicker"><span>Семейный альбом</span><span>Галерея</span></div>
   <h2>Кадры, которые хочется пересматривать</h2>
   <div class="grid-photos">
-    <img class="bw" src="Изображение 112.jpeg" alt="Семейное фото 1">
+    <img src="Изображение 112.jpeg" alt="Семейное фото 1">
     <img src="Изображение 115.jpeg" alt="Семейное фото 2">
     <img src="Изображение 116.jpeg" alt="Семейное фото 3">
-    <img class="bw" src="Изображение 117.jpeg" alt="Семейное фото 4">
+    <img src="Изображение 117.jpeg" alt="Семейное фото 4">
   </div>
   <p class="small">Добавьте сюда фотографии с прогулок, праздников, путешествий и обычных домашних вечеров. Под каждым снимком можно написать дату или короткую историю.</p>
-  <div class="pullquote">Каждый кадр —<br>часть нашей истории.</div>
-  <p class="small" style="text-align:center;letter-spacing:.14em;text-transform:uppercase;color:#8a8a80">Дата · место · настроение</p>
+  <div class="pullquote">Каждый кадр — часть нашей истории</div>
+  <p class="small" style="text-align:center;letter-spacing:.18em;text-transform:uppercase;color:#8b4e2f">Дата · место · настроение</p>
   <div class="page-no">05</div>
 </section>`,
 
-/* 06 — БЛИЦ-ИНТЕРВЬЮ + фото 118 */
+/* 06 — БЛИЦ-ИНТЕРВЬЮ */
 `<section class="page right">
   <div class="kicker"><span>Наши люди</span><span>Блиц-интервью</span></div>
   <h2>Пять вопросов друг другу</h2>
@@ -397,7 +507,7 @@ const pages = [
     <div class="tl"><h3>Полночь</h3><p>На минуту каждый загадывает своё — и всё равно все желают одного: здоровья, мира и побольше встреч.</p></div>
     <div class="tl"><h3>1 января</h3><p>Поздний завтрак, прогулка и обещание, что в этом году всё будет ещё теплее.</p></div>
   </div>
-  <div class="pullquote">Пусть традиции<br>живут дальше.</div>
+  <div class="pullquote">Пусть традиции живут дальше</div>
   <div class="page-no">07</div>
 </section>`,
 
@@ -489,7 +599,7 @@ const pages = [
     <div class="fact"><b>0</b><span>вечеров, о которых мы жалеем</span></div>
     <div class="fact"><b>∞</b><span>фотографий, которые ещё будут сделаны</span></div>
   </div>
-  <div class="pullquote">Считать не обязательно —<br>просто будьте рядом.</div>
+  <div class="pullquote">Считать не обязательно — просто будьте рядом</div>
   <div class="page-no">11</div>
 </section>`,
 
@@ -506,7 +616,7 @@ const pages = [
   </div>
   <p>Пусть новый год принесёт нашей семье спокойствие, крепкое здоровье, хорошие новости и много поводов собираться за одним столом.</p>
   <p>Пусть дома всегда будет тепло, в разговорах — искренность, а в сердце — уверенность, что рядом есть свои люди.</p>
-  <div class="pullquote">С любовью и самыми тёплыми<br>пожеланиями — ваша семья</div>
+  <div class="pullquote">С любовью и самыми тёплыми пожеланиями</div>
   <div class="finis">Конец</div>
   <div class="page-no">12</div>
 </section>`
@@ -643,10 +753,10 @@ document.addEventListener('keydown', e => {
 const PLACEHOLDER = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600">' +
   '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-  '<stop offset="0" stop-color="#d7d2c8"/><stop offset=".5" stop-color="#f1eee8"/>' +
-  '<stop offset="1" stop-color="#a7b2a5"/></linearGradient></defs>' +
+  '<stop offset="0" stop-color="#e9dcc7"/><stop offset=".5" stop-color="#f2e4d1"/>' +
+  '<stop offset="1" stop-color="#cbb396"/></linearGradient></defs>' +
   '<rect width="800" height="600" fill="url(#g)"/>' +
-  '<text x="400" y="312" font-family="Georgia,serif" font-size="30" fill="#8a8a80" text-anchor="middle">фото</text></svg>'
+  '<text x="400" y="312" font-family="Georgia,serif" font-size="30" fill="#8b4e2f" text-anchor="middle">фото</text></svg>'
 );
 
 document.addEventListener('error', e => {
@@ -684,7 +794,7 @@ async function downloadPDF(){
   let failed = false;
 
   try {
-    await new Promise(r => setTimeout(r, 120));
+    await new Promise(r => setTimeout(r, 140));
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
 
     const imgs = Array.from(document.querySelectorAll('#book img'));
@@ -692,7 +802,7 @@ async function downloadPDF(){
       ? Promise.resolve()
       : new Promise(res => { img.onload = img.onerror = () => res(); })
     ));
-    await new Promise(r => setTimeout(r, 160));
+    await new Promise(r => setTimeout(r, 180));
 
     const spreads = Array.from(document.querySelectorAll('.spread'));
     const W_MM = 297, H_MM = 201.5;
@@ -707,10 +817,10 @@ async function downloadPDF(){
           scale: 1.6,
           useCORS: true,
           allowTaint: true,
-          backgroundColor: '#f7f3ea',
+          backgroundColor: '#f2e4d1',
           logging: false
         });
-        const img = canvas.toDataURL('image/jpeg', 0.93);
+        const img = canvas.toDataURL('image/jpeg', 0.94);
         if (i > 0) pdf.addPage([W_MM, H_MM], 'landscape');
         pdf.addImage(img, 'JPEG', 0, 0, W_MM, H_MM, undefined, 'FAST');
       }
@@ -722,7 +832,7 @@ async function downloadPDF(){
         margin: 0,
         filename: 'semeyniy-novogodniy-zhurnal.pdf',
         image: { type: 'jpeg', quality: 0.95 },
-        html2canvas: { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#f7f3ea', windowWidth: 1120 },
+        html2canvas: { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#f2e4d1', windowWidth: 1120 },
         jsPDF: { unit: 'mm', format: [W_MM, H_MM], orientation: 'landscape' },
         pagebreak: { mode: ['css', 'legacy'], after: '.spread' }
       }).from(document.getElementById('book')).save();
@@ -742,7 +852,7 @@ async function downloadPDF(){
   pdfBtn.textContent = label;
 
   if (failed){
-    alert('Не удалось собрать PDF автоматически (возможно, нет интернета для модуля).\nОткрою окно печати — выберите «Сохранить как PDF».');
+    alert('Не удалось собрать PDF автоматически.\nОткрою окно печати — выберите «Сохранить как PDF».');
     window.print();
   }
 }
