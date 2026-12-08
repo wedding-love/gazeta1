@@ -11,10 +11,13 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif}
 button{font:inherit;cursor:pointer}
-.toolbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:13px 16px;background:#1c2433;color:#fff;box-shadow:0 4px 18px #0003}
-.toolbar button{border:1px solid #ffffff50;background:#ffffff12;color:white;border-radius:30px;padding:10px 17px}
+.toolbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:13px 16px;background:#1c2433;color:#fff;box-shadow:0 4px 18px #0003}
+.toolbar button{border:1px solid #ffffff50;background:#ffffff12;color:white;border-radius:30px;padding:10px 17px;transition:.2s}
 .toolbar button:hover{background:#ffffff28}
+.toolbar button:disabled{opacity:.55;cursor:progress}
 .toolbar .brand{font-family:'Playfair Display',serif;letter-spacing:.08em;margin-right:12px}
+.toolbar .primary{background:var(--red);border-color:#ffffff70}
+.toolbar .primary:hover{background:#c0243f}
 .stage{min-height:calc(100vh - 65px);display:flex;align-items:center;justify-content:center;padding:24px 12px 30px}
 .book{width:min(1120px,96vw);height:min(78vh,760px);min-height:490px;position:relative;perspective:2200px;filter:drop-shadow(0 22px 30px #0005)}
 .spread{height:100%;width:100%;display:grid;grid-template-columns:1fr 1fr;position:absolute;inset:0;transform-origin:left center;transition:opacity .4s}
@@ -31,60 +34,120 @@ h1,h2,h3,p{margin-top:0}
 h1,h2,h3{font-family:'Playfair Display',serif}
 h1{font-size:clamp(29px,4.2vw,62px);line-height:.98;font-weight:600;letter-spacing:-.035em;margin-bottom:16px}
 h2{font-size:clamp(22px,2.7vw,39px);line-height:1.05;margin-bottom:12px}
-h3{font-size:18px;line-height:1.12;margin-bottom:8px}
+h3{font-size:17px;line-height:1.12;margin-bottom:8px}
 p{font-size:clamp(11px,1vw,14px);line-height:1.55}
 .small{font-size:10px;line-height:1.45}
 .rule{height:1px;background:var(--ink);margin:14px 0}
+
+/* ---------- ОБЛОЖКА (без фона, чистое фото) ---------- */
 .cover{background:#f8f6f1;display:flex;flex-direction:column}
-.cover .masthead{font-size:clamp(26px,4vw,55px)}
-.cover-title{font-size:clamp(32px,5.3vw,72px);text-align:center;line-height:.95;margin:14px 0}
-.cover-art{flex:1;min-height:0;position:relative;overflow:hidden;background:linear-gradient(145deg,#d9d4c8,#f5f0e5 48%,#b5c0b1);display:grid;place-items:center}
-.cover-art:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 70%,#fff5,transparent 50%),linear-gradient(0deg,#17251b22,transparent 55%)}
-.cover-photo{width:100%;height:100%;object-fit:cover;display:block;filter:none;position:relative;z-index:1}
-.cover-bottom{display:flex;justify-content:space-between;align-items:end;padding-top:12px;font-family:'Playfair Display',serif}
+.cover .masthead{font-size:clamp(24px,3.6vw,50px)}
+.cover-title{font-size:clamp(30px,4.6vw,64px);text-align:center;line-height:.92;margin:10px 0 12px;letter-spacing:-.03em}
+.cover-art{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:6px 0}
+.cover-photo{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.cover-bottom{display:flex;justify-content:space-between;align-items:end;padding-top:10px;font-family:'Playfair Display',serif;font-size:12px}
+
+/* ---------- ФОТО ---------- */
 .photo{width:100%;height:34%;min-height:100px;object-fit:cover;display:block;filter:grayscale(100%);background:#d8d5cf}
 .placeholder{background:linear-gradient(135deg,#d7d2c8,#f1eee8 45%,#a7b2a5);position:relative;overflow:hidden}
 .placeholder:before{content:"";position:absolute;inset:0;background:linear-gradient(140deg,transparent 30%,#fff5 50%,transparent 68%)}
 .photo-label{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#666;margin:7px 0 14px}
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .story{border-top:1px solid;padding-top:10px;margin-top:12px}
-.pullquote{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,38px);line-height:1.15;text-align:center;padding:20px 8px;color:var(--red)}
+.pullquote{font-family:'Playfair Display',serif;font-size:clamp(20px,2.6vw,34px);line-height:1.15;text-align:center;padding:16px 8px;color:var(--red)}
 .list{padding-left:17px;font-size:12px;line-height:1.7}
 .grid-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.grid-photos .placeholder{height:125px}
-.grid-photos img{width:100%;height:125px;object-fit:cover;display:block;background:#d8d5cf}
-.recipe{border:1px solid #999;padding:13px;margin:12px 0}
-.recipe ul{padding-left:17px;font-size:11px;line-height:1.6}
-.recipe-photo{height:22%;min-height:90px;object-fit:cover;filter:none;margin-top:10px}
+.grid-photos .placeholder{height:clamp(95px,14vh,120px)}
+.grid-photos img{width:100%;height:clamp(95px,14vh,120px);object-fit:cover;display:block;background:#d8d5cf}
 .moments-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
 .moments-grid figure{margin:0}
-.moments-grid img{width:100%;height:clamp(82px,14vh,128px);object-fit:cover;display:block;background:#d8d5cf;filter:none}
+.moments-grid img{width:100%;height:clamp(105px,18vh,150px);object-fit:cover;display:block;background:#d8d5cf}
 .moments-grid figcaption{font-size:8px;line-height:1.3;color:#666;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
-.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:15px 0}
-.calendar span{padding:7px 0;background:#eeeae2;font-size:11px}
+
+/* ---------- БУКВИЦА / ЛИД ---------- */
+.dropcap::first-letter{font-family:'Playfair Display',serif;font-size:3em;line-height:.78;float:left;padding:6px 9px 0 0;color:var(--red)}
+.lede{font-size:clamp(12.5px,1.15vw,16px);line-height:1.5;font-weight:500;color:#3a3b42}
+
+/* ---------- ТЁМНЫЕ РАЗВОРОТЫ ---------- */
+.page--forest{background:#26372d;color:#f1ede1}
+.page--forest:after{background:linear-gradient(135deg,#ffffff08,transparent 40%,#00000030)}
+.page--forest h2,.page--forest h3,.page--forest b{color:#f7f3e6}
+.page--forest .kicker{border-color:#f7f3e655;color:#d8d2c0}
+.page--forest .story{border-color:#ffffff2b}
+.page--forest .pullquote{color:var(--gold)}
+.page--forest .page-no{color:#c9c3b0}
+.page--forest .lede{color:#e9e4d6}
+
+.page--wine{background:#7a1a2b;color:#fdf1e7}
+.page--wine:after{background:linear-gradient(135deg,#ffffff10,transparent 45%,#00000033)}
+.page--wine h2,.page--wine h3,.page--wine b{color:#fff7ec}
+.page--wine .kicker{border-color:#ffffff55;color:#f0d9c8}
+.page--wine .page-no{color:#eecdb8}
+.page--wine .small{color:#f6ddcd}
+
+/* ---------- ЦИФРЫ / СТАТИСТИКА ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px;text-align:center}
+.stats .num{font-family:'Playfair Display',serif;font-size:clamp(22px,2.8vw,38px);line-height:1;display:block}
+.stats .cap{font-size:8.5px;text-transform:uppercase;letter-spacing:.12em;opacity:.75}
+.factgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.fact{background:#ffffff10;border:1px solid #ffffff2a;border-radius:3px;padding:9px 11px}
+.fact b{display:block;font-family:'Playfair Display',serif;font-size:22px;line-height:1;color:var(--gold);margin-bottom:3px}
+.fact span{font-size:9.5px;line-height:1.35;display:block}
+
+/* ---------- СОДЕРЖАНИЕ ---------- */
+.toc{margin-top:6px}
+.toc-item{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid #ffffff20}
+.toc-item .n{font-family:'Playfair Display',serif;font-size:19px;line-height:1;color:var(--gold)}
+.toc-item h3{margin:0;font-size:14px}
+.toc-item p{margin:2px 0 0;font-size:9.5px;opacity:.78}
+
+/* ---------- ТАЙМЛАЙН ---------- */
+.timeline{position:relative;margin:8px 0 0 6px;padding-left:20px;border-left:2px solid var(--red)}
+.timeline .tl{position:relative;margin-bottom:12px}
+.timeline .tl:before{content:"";position:absolute;left:-28px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px var(--paper)}
+.timeline h3{margin:0 0 3px;font-size:14px}
+.timeline p{margin:0;font-size:11px;line-height:1.45}
+
+/* ---------- ВОПРОС-ОТВЕТ ---------- */
+.qa .q{font-family:'Playfair Display',serif;font-size:13.5px;color:var(--red);margin:11px 0 2px;line-height:1.2}
+.qa .a{margin:0;font-size:11px;line-height:1.45}
+
+/* ---------- РЕЦЕПТ ---------- */
+.recipe{border:1px solid #ffffff50;padding:10px 12px;margin:8px 0 6px;background:#ffffff0d}
+.recipe ul{padding-left:16px;font-size:10px;line-height:1.5;margin:3px 0 6px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:4px 0 0}
+.steps li{counter-increment:s;position:relative;padding-left:22px;margin-bottom:6px;font-size:10px;line-height:1.35}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--gold);color:#2b2b2b;font-size:9px;font-weight:700;display:grid;place-items:center}
+.recipe-photo{height:28%;min-height:105px;object-fit:cover;display:block;margin-top:8px}
+
+/* ---------- КАЛЕНДАРЬ ---------- */
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:12px 0}
+.calendar span{padding:6px 0;background:#eeeae2;font-size:10.5px}
 .calendar .marked{background:var(--red);color:white;border-radius:50%}
-.endmark{text-align:center;font-family:'Playfair Display',serif;font-size:20px;letter-spacing:.3em;margin-top:16px}
+.endmark{text-align:center;font-family:'Playfair Display',serif;font-size:20px;letter-spacing:.3em;margin-top:14px}
+
+/* ---------- НАВИГАЦИЯ ---------- */
 .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#202126;box-shadow:0 4px 15px #0003;font-size:24px}
 .nav:disabled{opacity:.25;cursor:default}
 #prev{left:-22px}#next{right:-22px}
 .counter{position:absolute;bottom:-27px;left:0;right:0;text-align:center;color:#fff;font-size:12px;letter-spacing:.08em}
-.hint{color:#d8dbe0;font-size:11px;text-align:center;margin-top:12px}
+.hint{color:#d8dbe0;font-size:11px;text-align:center;margin-top:12px;padding:0 14px}
 
 /* ---------- КРОССВОРД ---------- */
-.cw-wrap{display:grid;grid-template-columns:200px 1fr;gap:12px;align-items:start;margin-top:4px}
-.cw-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;width:200px}
-.cw-cell{aspect-ratio:1/1;border-radius:2px;background:#e6e1d6}
-.cw-cell.ltr{background:#fff;border:1px solid #20212645;position:relative}
-.cw-num{position:absolute;top:0;left:2px;font-size:6.5px;font-weight:600;color:var(--red);line-height:1.5}
+.cw-wrap{display:grid;grid-template-columns:210px 1fr;gap:14px;align-items:start;margin-top:4px}
+.cw-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;width:210px}
+.cw-cell{aspect-ratio:1/1;border-radius:2px;background:transparent}
+.cw-cell.ltr{background:#fff;border:1px solid #20212655;position:relative}
+.cw-num{position:absolute;top:-1px;left:2px;font-size:7px;font-weight:700;color:var(--red);line-height:1.4}
 .cw-clues{font-size:9.5px;line-height:1.4;color:#33343a}
-.cw-group{margin-bottom:6px}
-.cw-group b{display:block;font-family:'Playfair Display',serif;font-size:11px;margin:0 0 3px;color:var(--ink)}
+.cw-group{margin-bottom:8px}
+.cw-group b{display:block;font-family:'Playfair Display',serif;font-size:11.5px;margin:0 0 3px;color:var(--ink);border-bottom:1px solid #20212630;padding-bottom:2px}
 .cw-clues p{margin:0 0 4px}
 .cw-clues p span{font-weight:700;color:var(--red)}
 .cw-clues i{color:#8a8a8a;font-style:normal}
 
 @media(max-width:700px){
- .stage{padding:18px 10px 36px;min-height:calc(100vh - 110px)}
+ .stage{padding:18px 10px 36px;min-height:calc(100vh - 130px)}
  .book{height:72vh;min-height:540px;width:min(520px,96vw)}
  .spread{grid-template-columns:1fr}
  .page.left{border-right:0}
@@ -95,10 +158,19 @@ p{font-size:clamp(11px,1vw,14px);line-height:1.55}
  .toolbar .brand{width:100%;text-align:center;margin:0}
  .toolbar{gap:7px;padding:10px}
  .toolbar button{padding:8px 12px;font-size:12px}
- .cw-wrap{grid-template-columns:170px 1fr;gap:9px}
- .cw-grid{width:170px}
- .moments-grid img{height:105px}
+ .cw-wrap{grid-template-columns:160px 1fr;gap:9px}
+ .cw-grid{width:160px}
+ .moments-grid img{height:120px}
+ .cover-title{font-size:clamp(28px,9vw,44px)}
 }
+
+/* ---------- ЭКСПОРТ В PDF ---------- */
+body.exporting .book{width:1120px!important;height:auto!important;min-height:0!important;filter:none!important;perspective:none!important;margin:0 auto}
+body.exporting .spread{position:relative!important;inset:auto!important;opacity:1!important;pointer-events:auto!important;transform:none!important;width:1120px!important;height:760px!important;display:grid!important;grid-template-columns:1fr 1fr!important;page-break-after:always;break-after:page}
+body.exporting .spread.last{page-break-after:auto;break-after:auto}
+body.exporting .nav,body.exporting .counter{display:none!important}
+body.exporting .page.left{border-right:1px solid #d5d0c8!important}
+body.exporting .page.right{border-left:1px solid #fff!important}
 
 @media print{
  @page{size:A4 landscape;margin:0}
@@ -117,7 +189,8 @@ p{font-size:clamp(11px,1vw,14px);line-height:1.55}
 <header class="toolbar">
   <div class="brand">СЕМЕЙНЫЙ НОВОГОДНИЙ ЖУРНАЛ</div>
   <button id="openFull">Открыть полностью</button>
-  <button id="printBtn" title="Откроется окно печати: можно распечатать журнал или сохранить его в PDF">Печать / PDF</button>
+  <button id="pdfBtn" class="primary" title="Собрать и скачать готовый PDF-файл">⬇ Скачать PDF</button>
+  <button id="printBtn" title="Открыть окно печати">Печать</button>
 </header>
 <main class="stage">
   <div class="book" id="book" aria-label="Интерактивный семейный журнал">
@@ -126,20 +199,22 @@ p{font-size:clamp(11px,1vw,14px);line-height:1.55}
     <div class="counter" id="counter">Разворот 1 / 6</div>
   </div>
 </main>
-<div class="hint">Перелистывайте стрелками или клавишами ← → · На телефоне страницы показываются по одной</div>
+<div class="hint">Листайте стрелками или клавишами ← → · «Скачать PDF» соберёт файл · «Печать» откроет системное окно</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
-/* ============ КРОССВОРД ============ */
+/* ================= КРОССВОРД ================= */
+/* null — пусто; {n:k} — клетка с номером; {} — клетка с буквой */
 const CW = [
-  [null, ['П',1], null, null, null, ['С',2], null, null],
-  [null, 'И',    null, null, null, 'О',     null, null],
-  [['П',3], 'Р', ['А',4], 'З', ['Д',5], 'Н', ['И',6], 'К'],
-  ['О',   null, 'П', null, 'О', null, 'Г', null],
-  ['Д',   null, 'Е', null, 'Ж', null, 'Р', null],
-  ['А',   null, 'Л', null, 'Д', null, 'У', null],
-  ['Р',   null, 'Ь', null, 'И', null, 'Ш', null],
-  ['О',   null, 'С', null, 'К', null, 'К', null],
-  ['К',   null, 'И', null, null, null, 'А', null],
-  [null,  null, 'Н', null, null, null, null, null]
+  [null, null, null, {n:1}, null, {n:2}, null, {n:3}],
+  [null, null, null, {},    null, {},    null, {}   ],
+  [null, {n:4}, null, {},   null, {},    null, {}   ],
+  [null, {},    null, {},   null, {},    null, {}   ],
+  [{n:5}, {},   {n:6}, {},  {n:7}, {},   {n:8}, {}  ],
+  [{},   null,  {},   null, {},   null,  {},   null ],
+  [{},   null,  {},   null, {},   null,  {},   null ],
+  [{},   null,  {},   null, null, null,  {},   null ],
+  [{},   null,  {},   null, null, null,  null, null ]
 ];
 
 function crosswordHTML(){
@@ -148,8 +223,8 @@ function crosswordHTML(){
     for (const cell of row){
       if (cell === null){
         out += '<div class="cw-cell"></div>';
-      } else if (Array.isArray(cell)){
-        out += '<div class="cw-cell ltr"><span class="cw-num">' + cell[1] + '</span></div>';
+      } else if (cell.n){
+        out += '<div class="cw-cell ltr"><span class="cw-num">' + cell.n + '</span></div>';
       } else {
         out += '<div class="cw-cell ltr"></div>';
       }
@@ -158,7 +233,7 @@ function crosswordHTML(){
   return out + '</div>';
 }
 
-/* ============ СТРАНИЦЫ ============ */
+/* ================= СТРАНИЦЫ ================= */
 const pages = [
 
 /* 01 — ОБЛОЖКА */
@@ -169,7 +244,7 @@ const pages = [
   <div class="cover-art">
     <img class="cover-photo" src="Изображение 107.jpeg" alt="Главное семейное фото">
   </div>
-  <div class="cover-bottom"><span>Для самых близких</span><span>Выпуск № 01 · 2027</span></div>
+  <div class="cover-bottom"><span>Для самых близких</span><span>Читайте всей семьёй</span></div>
   <div class="page-no">01</div>
 </section>`,
 
@@ -178,29 +253,38 @@ const pages = [
   <div class="masthead">СЕМЕЙНЫЕ ИЗВЕСТИЯ</div>
   <div class="kicker"><span>От редакции</span><span>Новогодний выпуск</span></div>
   <h2>Дорогие наши!</h2>
-  <p>Этот выпуск мы создали специально для вас — людей, с которыми связаны самые тёплые воспоминания, важные события и простые радости каждого дня.</p>
+  <p class="dropcap lede">Этот выпуск мы создали специально для вас — людей, с которыми связаны самые тёплые воспоминания, важные события и простые радости каждого дня.</p>
   <p>Пусть на этих страницах найдётся место нашим семейным историям, любимым традициям, смешным случаям и мечтам, которые мы обязательно осуществим вместе.</p>
   <div class="pullquote">«Самое ценное —<br>быть рядом»</div>
   <p>Спасибо, что наполняете наш дом заботой, смехом и ощущением, что куда бы ни занесла жизнь, у нас всегда есть место, где нас ждут.</p>
-  <p>С любовью,<br><b>ваша семья</b></p>
+  <div class="stats">
+    <div><span class="num">365</span><span class="cap">дней вместе</span></div>
+    <div><span class="num">12</span><span class="cap">месяцев историй</span></div>
+    <div><span class="num">∞</span><span class="cap">поводов обняться</span></div>
+  </div>
+  <p class="small" style="margin-top:10px">С любовью, <b>ваша семья</b></p>
   <div class="page-no">02</div>
 </section>`,
 
 /* 03 — СОДЕРЖАНИЕ */
-`<section class="page left">
+`<section class="page left page--forest">
   <div class="kicker"><span>Содержание</span><span>В этом выпуске</span></div>
   <h2>Что внутри</h2>
-  <div class="story"><h3>04 · Наш год в фотографиях</h3><p>Самые важные встречи, поездки и маленькие победы.</p></div>
-  <div class="story"><h3>06 · Люди, которые делают дом</h3><p>Семейные портреты и тёплые слова друг другу.</p></div>
-  <div class="story"><h3>07 · Наши традиции</h3><p>Что мы повторяем каждый год и почему это важно.</p></div>
-  <div class="story"><h3>08 · Секреты праздничного стола</h3><p>Рецепт, который собирает всех на кухне.</p></div>
-  <div class="story"><h3>09 · Детская страница</h3><p>Загадки, пожелания и маленькие открытия.</p></div>
-  <div class="story"><h3>10 · Новогодний кроссворд</h3><p>Проверьте себя всей семьёй.</p></div>
-  <div class="story"><h3>11–12 · Планы, мечты и письмо в будущее</h3><p>Куда хотим отправиться и что обязательно сделаем вместе.</p></div>
+  <div class="toc">
+    <div class="toc-item"><span class="n">04</span><div><h3>Наш год в моментах</h3><p>Четыре кадра, которые хочется пересматривать</p></div></div>
+    <div class="toc-item"><span class="n">05</span><div><h3>Семейный альбом</h3><p>Галерея и маленькие истории</p></div></div>
+    <div class="toc-item"><span class="n">06</span><div><h3>Блиц-интервью</h3><p>Пять вопросов друг другу</p></div></div>
+    <div class="toc-item"><span class="n">07</span><div><h3>Наши традиции</h3><p>Хроника повторяющихся чудес</p></div></div>
+    <div class="toc-item"><span class="n">08</span><div><h3>Вкус праздника</h3><p>Рецепт, который собирает всех на кухне</p></div></div>
+    <div class="toc-item"><span class="n">09</span><div><h3>Детская страница</h3><p>Загадки, викторина и планы на январь</p></div></div>
+    <div class="toc-item"><span class="n">10</span><div><h3>Новогодний кроссворд</h3><p>Проверьте себя всей семьёй</p></div></div>
+    <div class="toc-item"><span class="n">11</span><div><h3>Цифры года</h3><p>Статистика нашей семьи</p></div></div>
+    <div class="toc-item" style="border-bottom:0"><span class="n">12</span><div><h3>Мечты и письмо в будущее</h3><p>Куда отправимся и что обязательно сделаем</p></div></div>
+  </div>
   <div class="page-no">03</div>
 </section>`,
 
-/* 04 — ИТОГИ ГОДА */
+/* 04 — ГОД В МОМЕНТАХ (фото увеличены) */
 `<section class="page right">
   <div class="kicker"><span>Итоги года</span><span>Фотоархив</span></div>
   <h2>Наш год — в моментах</h2>
@@ -208,39 +292,49 @@ const pages = [
     <figure><img src="Изображение 111.jpeg" alt="Момент года 1"><figcaption>Зимние прогулки</figcaption></figure>
     <figure><img src="Изображение 110.jpeg" alt="Момент года 2"><figcaption>Праздник вместе</figcaption></figure>
     <figure><img src="Изображение 109.jpeg" alt="Момент года 3"><figcaption>Домашние вечера</figcaption></figure>
-    <figure><img src="Изображение 108.jpeg" alt="Момент года 4"><figcaption>Наши маленькие победы</figcaption></figure>
+    <figure><img src="Изображение 108.jpeg" alt="Момент года 4"><figcaption>Маленькие победы</figcaption></figure>
   </div>
   <div class="columns">
     <div><h3>Что запомним</h3><p>Большие события и маленькие поводы для радости: поездки, праздники, новые начинания и вечера, когда никто никуда не спешил.</p></div>
     <div><h3>Наша победа</h3><p>Мы были рядом, поддерживали друг друга и находили время на самое важное — общение, заботу и совместный смех.</p></div>
   </div>
+  <div class="story"><h3>Три главных события года</h3><p>1. Собрались всей семьёй за одним столом. 2. Впервые попробовали что-то вместе. 3. Научились находить время друг для друга.</p></div>
   <div class="page-no">04</div>
 </section>`,
 
-/* 05 — ГАЛЕРЕЯ */
+/* 05 — ГАЛЕРЕЯ (+117, 116, 115) */
 `<section class="page left">
   <div class="kicker"><span>Семейный альбом</span><span>Галерея</span></div>
   <h2>Кадры, которые хочется пересматривать</h2>
   <div class="grid-photos">
     <img src="Изображение 112.jpeg" alt="Семейное фото 1">
     <img src="Изображение 113.jpeg" alt="Семейное фото 2">
-    <div class="placeholder"></div>
+    <img src="Изображение 115.jpeg" alt="Семейное фото 3">
+    <img src="Изображение 116.jpeg" alt="Семейное фото 4">
+    <img src="Изображение 117.jpeg" alt="Семейное фото 5">
     <div class="placeholder"></div>
   </div>
   <p class="small">Добавьте сюда фотографии с прогулок, праздников, путешествий и обычных домашних вечеров. Под каждым снимком можно написать дату или короткую историю.</p>
   <div class="pullquote">Каждый кадр —<br>часть нашей истории.</div>
+  <p class="small" style="text-align:center;letter-spacing:.1em;text-transform:uppercase;color:#8a8a80">Подпишите снимки: дата · место · настроение</p>
   <div class="page-no">05</div>
 </section>`,
 
-/* 06 — СЕМЕЙНЫЕ ПОРТРЕТЫ */
+/* 06 — БЛИЦ-ИНТЕРВЬЮ + фото 118 */
 `<section class="page right">
-  <div class="kicker"><span>Наши люди</span><span>Семейные портреты</span></div>
-  <h2>Люди, которые делают дом</h2>
-  <div class="photo placeholder" style="height:36%"></div>
+  <div class="kicker"><span>Наши люди</span><span>Блиц-интервью</span></div>
+  <h2>Пять вопросов друг другу</h2>
+  <img class="photo" src="Изображение 118.jpeg" alt="Семейный портрет" style="height:30%;min-height:95px;filter:grayscale(100%)">
   <p class="photo-label">Семейный портрет</p>
-  <div class="columns">
-    <div><h3>За что мы благодарны</h3><p>За терпение, поддержку, звонки без повода, любимые блюда и умение рассмешить даже в самый непростой день.</p></div>
-    <div><h3>Что в нас особенного</h3><p>У каждого свой характер и свои привычки. Но вместе мы умеем превращать обычный день в событие.</p></div>
+  <div class="qa">
+    <p class="q">— Каким был этот год одним словом?</p>
+    <p class="a">— Тёплым. Потому что рядом были свои.</p>
+    <p class="q">— Что было самым смешным?</p>
+    <p class="a">— То, что мы до сих пор вспоминаем и не можем не улыбнуться.</p>
+    <p class="q">— За что вы благодарны друг другу?</p>
+    <p class="a">— За терпение, звонки без повода и любимые блюда.</p>
+    <p class="q">— Что обязательно повторим?</p>
+    <p class="a">— Долгие вечера, когда никто никуда не спешит.</p>
   </div>
   <div class="page-no">06</div>
 </section>`,
@@ -250,25 +344,38 @@ const pages = [
   <div class="kicker"><span>Из семейной хроники</span><span>Традиции</span></div>
   <h2>То, что мы бережём</h2>
   <p>У каждой семьи есть свои маленькие ритуалы. Они не всегда записаны в календаре, но именно из них складывается ощущение праздника.</p>
-  <div class="story"><h3>Ёлка и украшения</h3><p>Достаём коробку с игрушками, вспоминаем, откуда появилась каждая, и обязательно находим место старой любимой игрушке.</p></div>
-  <div class="story"><h3>Общий стол</h3><p>Каждый приносит что-то своё, а кухня постепенно становится самым шумным и уютным местом дома.</p></div>
-  <div class="story"><h3>Полночное желание</h3><p>На минуту загадываем каждый своё — и всё равно желаем друг другу одного: здоровья, мира и побольше встреч.</p></div>
+  <div class="timeline">
+    <div class="tl"><h3>Утро 31 декабря</h3><p>Достаём коробку с игрушками, вспоминаем, откуда появилась каждая, и находим место старой любимой.</p></div>
+    <div class="tl"><h3>День: кухня</h3><p>Каждый приносит что-то своё, а кухня становится самым шумным и уютным местом дома.</p></div>
+    <div class="tl"><h3>Вечер: общий стол</h3><p>Долгие разговоры, тосты и блюдо, которое готовится только раз в году.</p></div>
+    <div class="tl"><h3>Полночь</h3><p>На минуту каждый загадывает своё — и всё равно все желают одного: здоровья, мира и побольше встреч.</p></div>
+    <div class="tl"><h3>1 января</h3><p>Поздний завтрак, прогулка и обещание, что в этом году всё будет ещё теплее.</p></div>
+  </div>
   <div class="pullquote">Пусть традиции<br>живут дальше.</div>
   <div class="page-no">07</div>
 </section>`,
 
-/* 08 — РЕЦЕПТ */
-`<section class="page right">
+/* 08 — РЕЦЕПТ (фото больше) */
+`<section class="page right page--wine">
   <div class="kicker"><span>Праздничная кухня</span><span>Рецепт выпуска</span></div>
   <h2>Вкус праздника</h2>
-  <p>Есть блюда, без которых праздник кажется неполным. Этот рецепт можно заменить вашим семейным фирменным блюдом и добавить фото готового угощения.</p>
+  <p class="lede">Есть блюда, без которых праздник кажется неполным. Замените этот рецепт вашим семейным фирменным — и добавьте фото готового угощения.</p>
   <div class="recipe">
     <h3>Любимый семейный рецепт</h3>
-    <p class="small">Время приготовления: около 40 минут · На всю семью</p>
+    <p class="small">Время: около 40 минут · На всю семью</p>
     <b>Ингредиенты</b>
-    <ul><li>любимые сезонные продукты</li><li>щепотка хорошего настроения</li><li>немного времени вместе</li><li>семейный секретный ингредиент</li></ul>
+    <ul>
+      <li>любимые сезонные продукты</li>
+      <li>щепотка хорошего настроения</li>
+      <li>немного времени вместе</li>
+      <li>семейный секретный ингредиент</li>
+    </ul>
     <b>Как готовим</b>
-    <p class="small">Собираемся на кухне, распределяем дела, пробуем на вкус и готовим так, чтобы всем досталась любимая часть.</p>
+    <ol class="steps">
+      <li>Собираемся на кухне и распределяем дела — так веселее.</li>
+      <li>Готовим не спеша, пробуя на вкус и споря о специях.</li>
+      <li>Подаём так, чтобы всем досталась любимая часть.</li>
+    </ol>
   </div>
   <img class="photo recipe-photo" src="Изображение 114.jpeg" alt="Фото праздничного блюда">
   <div class="page-no">08</div>
@@ -280,12 +387,11 @@ const pages = [
   <h2>Праздничная страничка</h2>
   <h3>Загадка у ёлки</h3>
   <p>Зимой и летом одним цветом. Что это? <span class="small">(Ответ: ёлка)</span></p>
-  <h3>Наши пожелания</h3>
+  <h3>Мини-викторина</h3>
   <ul class="list">
-    <li>Больше совместных прогулок.</li>
-    <li>Новые места и неожиданные открытия.</li>
-    <li>Вечера без спешки и телефонов.</li>
-    <li>Поводы собираться просто так.</li>
+    <li>Сколько месяцев в году? <span class="small">— 12</span></li>
+    <li>Как зовут внучку Деда Мороза? <span class="small">— Снегурочка</span></li>
+    <li>Что зажигают на ёлке? <span class="small">— гирлянды</span></li>
   </ul>
   <div class="rule"></div>
   <h3>Планы на январь</h3>
@@ -304,45 +410,57 @@ const pages = [
 `<section class="page right">
   <div class="kicker"><span>Для всей семьи</span><span>Новогодний кроссворд</span></div>
   <h2>Разгадайте всей семьёй</h2>
-  <p class="small" style="margin-bottom:8px">Впишите ответы в клетки: слова читаются слева направо и сверху вниз.</p>
+  <p class="small" style="margin-bottom:8px">Впишите ответы в клетки. Слова читаются слева направо и сверху вниз.</p>
   <div class="cw-wrap">
     ${crosswordHTML()}
     <div class="cw-clues">
       <div class="cw-group">
         <b>По горизонтали</b>
-        <p><span>3.</span> День, которого ждут целый год <i>(8)</i></p>
+        <p><span>5.</span> День, которого ждут целый год <i>(8)</i></p>
       </div>
       <div class="cw-group">
         <b>По вертикали</b>
-        <p><span>1.</span> Семейное застолье, за которым собираются все <i>(3)</i></p>
-        <p><span>2.</span> Его видит вся семья после боя курантов <i>(3)</i></p>
-        <p><span>3.</span> Он ждёт под ёлкой с самого утра <i>(7)</i></p>
-        <p><span>4.</span> Оранжевый, сочный, очень новогодний <i>(8)</i></p>
-        <p><span>5.</span> Серебристая мишура на ветвях ёлки <i>(6)</i></p>
-        <p><span>6.</span> Без неё ёлка — не ёлка <i>(7)</i></p>
+        <p><span>1.</span> Трескучий зимний холод <i>(5)</i></p>
+        <p><span>2.</span> Жёлтый цитрус, который добавляют в чай зимой <i>(5)</i></p>
+        <p><span>3.</span> Зимняя площадка для катания на коньках <i>(5)</i></p>
+        <p><span>4.</span> Пожелание, которое важнее всех <i>(3)</i></p>
+        <p><span>6.</span> Фигурка на рождественской ёлке <i>(5)</i></p>
+        <p><span>7.</span> Там, где ждут и любят <i>(3)</i></p>
+        <p><span>8.</span> Серебристый узор на ветках <i>(4)</i></p>
       </div>
     </div>
   </div>
   <div class="page-no">10</div>
 </section>`,
 
-/* 11 — МЕЧТЫ */
-`<section class="page left">
-  <div class="kicker"><span>Наши мечты</span><span>Впереди — целый год</span></div>
-  <h2>Что мы хотим успеть вместе</h2>
-  <p>Не обязательно строить большие планы. Иногда самое прекрасное — выбраться на прогулку, устроить домашний киносеанс или наконец-то встретиться всем вместе.</p>
-  <div class="story"><h3>Побывать в новом месте</h3><p>Выбрать направление, собрать небольшой рюкзак и отправиться за впечатлениями.</p></div>
-  <div class="story"><h3>Создать новую традицию</h3><p>Пусть у следующего года появится маленький семейный ритуал, который захочется повторять.</p></div>
-  <div class="story"><h3>Чаще говорить важное</h3><p>Обнимать, благодарить, спрашивать «как ты?» и находить время друг для друга.</p></div>
-  <div class="pullquote">Самые большие планы<br>начинаются с «давайте».</div>
+/* 11 — ЦИФРЫ ГОДА */
+`<section class="page left page--forest">
+  <div class="kicker"><span>Статистика</span><span>Цифры года</span></div>
+  <h2>Наш год в цифрах</h2>
+  <p class="lede">Иногда, чтобы увидеть, сколько всего было, стоит просто посчитать.</p>
+  <div class="factgrid">
+    <div class="fact"><b>52</b><span>воскресенья, которые можно было провести вместе</span></div>
+    <div class="fact"><b>365</b><span>дней, чтобы сказать «люблю» хотя бы раз в день</span></div>
+    <div class="fact"><b>12</b><span>месяцев новых поводов для радости</span></div>
+    <div class="fact"><b>1</b><span>большая семья, в которой всегда тепло</span></div>
+    <div class="fact"><b>0</b><span>вечеров, о которых мы жалеем</span></div>
+    <div class="fact"><b>∞</b><span>фотографий, которые ещё будут сделаны</span></div>
+  </div>
+  <div class="pullquote">Считать не обязательно —<br>просто будьте рядом.</div>
   <div class="page-no">11</div>
 </section>`,
 
-/* 12 — ФИНАЛ */
+/* 12 — МЕЧТЫ И ФИНАЛ */
 `<section class="page right">
   <div class="kicker"><span>Письмо в будущее</span><span>31 декабря 2027</span></div>
   <h2>До встречи в новом году!</h2>
-  <div class="photo placeholder" style="height:35%"></div>
+  <div class="story" style="border-top:0;padding-top:0;margin-top:0"><h3>Что мы хотим успеть вместе</h3>
+    <ul class="list">
+      <li>Побывать в новом месте и привезти оттуда магнитик.</li>
+      <li>Придумать новую традицию, которую захочется повторять.</li>
+      <li>Чаще обнимать, благодарить и спрашивать «как ты?».</li>
+    </ul>
+  </div>
   <p>Пусть новый год принесёт нашей семье спокойствие, крепкое здоровье, хорошие новости и много поводов собираться за одним столом.</p>
   <p>Пусть дома всегда будет тепло, в разговорах — искренность, а в сердце — уверенность, что рядом есть свои люди.</p>
   <div class="pullquote">С любовью и самыми тёплыми<br>пожеланиями — ваша семья</div>
@@ -351,7 +469,7 @@ const pages = [
 </section>`
 ];
 
-/* ============ ЛОГИКА КНИГИ ============ */
+/* ================= ЛОГИКА КНИГИ ================= */
 const book = document.getElementById('book');
 const counter = document.getElementById('counter');
 const prevBtn = document.getElementById('prev');
@@ -361,9 +479,10 @@ let views = [];
 let current = 0;
 let anchorPage = 0;
 let pvCurrent = 0;
+let forcePv = 0;
 
 function perView(){
-  return window.matchMedia('(max-width:700px)').matches ? 1 : 2;
+  return forcePv || (window.matchMedia('(max-width:700px)').matches ? 1 : 2);
 }
 
 function build(){
@@ -380,11 +499,7 @@ function build(){
     let html = '';
     for (let j = 0; j < pv; j++){
       const idx = i + j;
-      if (idx < pages.length){
-        html += pages[idx];
-      } else {
-        html += '<section class="page empty"></section>';
-      }
+      html += (idx < pages.length) ? pages[idx] : '<section class="page empty"></section>';
     }
     s.innerHTML = html;
 
@@ -394,19 +509,14 @@ function build(){
     views.push(s);
   }
 
-  current = Math.floor(anchorPage / pv);
-  if (current < 0) current = 0;
-  if (current > views.length - 1) current = views.length - 1;
-
+  current = Math.max(0, Math.min(views.length - 1, Math.floor(anchorPage / pv)));
   render();
 }
 
 function render(){
   views.forEach((s, i) => s.classList.toggle('hidden', i !== current));
-
   prevBtn.disabled = current === 0;
   nextBtn.disabled = current === views.length - 1;
-
   counter.textContent = perView() === 1
     ? 'Страница ' + (current + 1) + ' / ' + views.length
     : 'Разворот ' + (current + 1) + ' / ' + views.length;
@@ -428,6 +538,24 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') go(-1);
 });
 
+/* ---------- заглушка для битых фото ---------- */
+const PLACEHOLDER = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600">' +
+  '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+  '<stop offset="0" stop-color="#d7d2c8"/><stop offset=".5" stop-color="#f1eee8"/>' +
+  '<stop offset="1" stop-color="#a7b2a5"/></linearGradient></defs>' +
+  '<rect width="800" height="600" fill="url(#g)"/>' +
+  '<text x="400" y="312" font-family="Georgia,serif" font-size="30" fill="#8a8a80" text-anchor="middle">фото</text></svg>'
+);
+
+document.addEventListener('error', e => {
+  const t = e.target;
+  if (t && t.tagName === 'IMG' && t.src !== PLACEHOLDER){
+    t.src = PLACEHOLDER;
+  }
+}, true);
+
+/* ---------- полноэкранный режим ---------- */
 document.getElementById('openFull').addEventListener('click', async () => {
   try {
     if (!document.fullscreenElement) await book.requestFullscreen();
@@ -437,23 +565,83 @@ document.getElementById('openFull').addEventListener('click', async () => {
   }
 });
 
+/* ---------- печать ---------- */
 document.getElementById('printBtn').addEventListener('click', () => window.print());
 
+/* ---------- СКАЧИВАНИЕ PDF ---------- */
+async function downloadPDF(){
+  const btn = document.getElementById('pdfBtn');
+  if (typeof html2pdf === 'undefined'){
+    alert('PDF-модуль не загрузился (вероятно, нет интернета).\nОткрою окно печати — выберите «Сохранить как PDF».');
+    window.print();
+    return;
+  }
+
+  const oldLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Собираем PDF…';
+
+  const savedPv = forcePv;
+  forcePv = 2;
+  build();
+  document.body.classList.add('exporting');
+
+  try {
+    await new Promise(r => setTimeout(r, 250));
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+
+    const el = document.getElementById('book');
+    const opts = {
+      margin: 0,
+      filename: 'semeyniy-novogodniy-zhurnal.pdf',
+      image: { type: 'jpeg', quality: 0.96 },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: '#fbfaf7',
+        windowWidth: 1120,
+        scrollX: 0,
+        scrollY: 0
+      },
+      jsPDF: { unit: 'mm', format: [297, 201.5], orientation: 'landscape' },
+      pagebreak: { mode: ['css', 'legacy'], after: '.spread' }
+    };
+
+    await html2pdf().set(opts).from(el).save();
+  } catch (err){
+    console.error('PDF error:', err);
+    alert('Не удалось собрать PDF автоматически.\nОткрою окно печати — выберите «Сохранить как PDF».');
+    window.print();
+  } finally {
+    document.body.classList.remove('exporting');
+    forcePv = savedPv;
+    build();
+    btn.disabled = false;
+    btn.textContent = oldLabel;
+  }
+}
+
+document.getElementById('pdfBtn').addEventListener('click', downloadPDF);
+
+/* ---------- адаптив ---------- */
 let resizeTimer = null;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => {
+    if (forcePv) return;
     if (perView() !== pvCurrent) build();
     else render();
   }, 150);
 });
 
+/* ---------- свайпы ---------- */
 let touchX = 0;
-book.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, {passive:true});
+book.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, { passive: true });
 book.addEventListener('touchend', e => {
   const dx = e.changedTouches[0].screenX - touchX;
   if (Math.abs(dx) > 55) go(dx < 0 ? 1 : -1);
-}, {passive:true});
+}, { passive: true });
 
 build();
 </script>
