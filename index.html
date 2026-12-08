@@ -39,12 +39,8 @@ p{font-size:clamp(11px,1vw,14px);line-height:1.55}
 .cover .masthead{font-size:clamp(26px,4vw,55px)}
 .cover-title{font-size:clamp(32px,5.3vw,72px);text-align:center;line-height:.95;margin:14px 0}
 .cover-art{flex:1;min-height:0;position:relative;overflow:hidden;background:linear-gradient(145deg,#d9d4c8,#f5f0e5 48%,#b5c0b1);display:grid;place-items:center}
-.cover-art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,#fff8,transparent 45%),linear-gradient(0deg,#17251b33,transparent 55%)}
-.cover-art .tree{position:absolute;bottom:-4%;width:0;height:0;border-left:clamp(80px,11vw,150px) solid transparent;border-right:clamp(80px,11vw,150px) solid transparent;border-bottom:clamp(260px,35vw,430px) solid #334b3c;filter:drop-shadow(18px 10px 0 #24372d);transform:scaleX(.82)}
-.cover-art .tree:after{content:"";position:absolute;top:90px;left:-3px;width:6px;height:300px;background:#6c4a31}
-.cover-art .star{position:absolute;top:8%;font-size:clamp(35px,5vw,65px);color:#c4a35f;text-shadow:0 0 20px #fff}
-.cover-art .ornament{position:absolute;width:18px;height:18px;border-radius:50%;background:#a51e35;box-shadow:0 0 0 4px #d6bd82}
-.cover-art .o1{top:43%;left:37%}.cover-art .o2{top:58%;left:59%;background:#c9a65e}.cover-art .o3{top:68%;left:43%;background:#f4eee1}
+.cover-art:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 70%,#fff5,transparent 50%),linear-gradient(0deg,#17251b22,transparent 55%)}
+.cover-photo{width:100%;height:100%;object-fit:cover;display:block;filter:none;position:relative;z-index:1}
 .cover-bottom{display:flex;justify-content:space-between;align-items:end;padding-top:12px;font-family:'Playfair Display',serif}
 .photo{width:100%;height:34%;min-height:100px;object-fit:cover;display:block;filter:grayscale(100%);background:#d8d5cf}
 .placeholder{background:linear-gradient(135deg,#d7d2c8,#f1eee8 45%,#a7b2a5);position:relative;overflow:hidden}
@@ -56,8 +52,14 @@ p{font-size:clamp(11px,1vw,14px);line-height:1.55}
 .list{padding-left:17px;font-size:12px;line-height:1.7}
 .grid-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .grid-photos .placeholder{height:125px}
+.grid-photos img{width:100%;height:125px;object-fit:cover;display:block;background:#d8d5cf}
 .recipe{border:1px solid #999;padding:13px;margin:12px 0}
 .recipe ul{padding-left:17px;font-size:11px;line-height:1.6}
+.recipe-photo{height:22%;min-height:90px;object-fit:cover;filter:none;margin-top:10px}
+.moments-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}
+.moments-grid figure{margin:0}
+.moments-grid img{width:100%;height:clamp(82px,14vh,128px);object-fit:cover;display:block;background:#d8d5cf;filter:none}
+.moments-grid figcaption{font-size:8px;line-height:1.3;color:#666;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:15px 0}
 .calendar span{padding:7px 0;background:#eeeae2;font-size:11px}
 .calendar .marked{background:var(--red);color:white;border-radius:50%}
@@ -93,9 +95,9 @@ p{font-size:clamp(11px,1vw,14px);line-height:1.55}
  .toolbar .brand{width:100%;text-align:center;margin:0}
  .toolbar{gap:7px;padding:10px}
  .toolbar button{padding:8px 12px;font-size:12px}
- .cover-art .tree{border-left-width:100px;border-right-width:100px;border-bottom-width:300px}
  .cw-wrap{grid-template-columns:170px 1fr;gap:9px}
  .cw-grid{width:170px}
+ .moments-grid img{height:105px}
 }
 
 @media print{
@@ -164,7 +166,9 @@ const pages = [
   <div class="kicker"><span>Специальный семейный выпуск</span><span>31 декабря 2026</span></div>
   <div class="masthead">СЕМЕЙНЫЕ ИЗВЕСТИЯ</div>
   <div class="cover-title">НОВОГОДНИЙ<br>ВЕСТНИК</div>
-  <div class="cover-art"><span class="star">✦</span><div class="tree"></div><i class="ornament o1"></i><i class="ornament o2"></i><i class="ornament o3"></i></div>
+  <div class="cover-art">
+    <img class="cover-photo" src="Изображение 107.jpeg" alt="Главное семейное фото">
+  </div>
   <div class="cover-bottom"><span>Для самых близких</span><span>Выпуск № 01 · 2027</span></div>
   <div class="page-no">01</div>
 </section>`,
@@ -200,8 +204,12 @@ const pages = [
 `<section class="page right">
   <div class="kicker"><span>Итоги года</span><span>Фотоархив</span></div>
   <h2>Наш год — в моментах</h2>
-  <div class="photo placeholder" style="height:42%"></div>
-  <div class="photo-label">Здесь может быть главное семейное фото года</div>
+  <div class="moments-grid">
+    <figure><img src="Изображение 111.jpeg" alt="Момент года 1"><figcaption>Зимние прогулки</figcaption></figure>
+    <figure><img src="Изображение 110.jpeg" alt="Момент года 2"><figcaption>Праздник вместе</figcaption></figure>
+    <figure><img src="Изображение 109.jpeg" alt="Момент года 3"><figcaption>Домашние вечера</figcaption></figure>
+    <figure><img src="Изображение 108.jpeg" alt="Момент года 4"><figcaption>Наши маленькие победы</figcaption></figure>
+  </div>
   <div class="columns">
     <div><h3>Что запомним</h3><p>Большие события и маленькие поводы для радости: поездки, праздники, новые начинания и вечера, когда никто никуда не спешил.</p></div>
     <div><h3>Наша победа</h3><p>Мы были рядом, поддерживали друг друга и находили время на самое важное — общение, заботу и совместный смех.</p></div>
@@ -213,7 +221,12 @@ const pages = [
 `<section class="page left">
   <div class="kicker"><span>Семейный альбом</span><span>Галерея</span></div>
   <h2>Кадры, которые хочется пересматривать</h2>
-  <div class="grid-photos"><div class="placeholder"></div><div class="placeholder"></div><div class="placeholder"></div><div class="placeholder"></div></div>
+  <div class="grid-photos">
+    <img src="Изображение 112.jpeg" alt="Семейное фото 1">
+    <img src="Изображение 113.jpeg" alt="Семейное фото 2">
+    <div class="placeholder"></div>
+    <div class="placeholder"></div>
+  </div>
   <p class="small">Добавьте сюда фотографии с прогулок, праздников, путешествий и обычных домашних вечеров. Под каждым снимком можно написать дату или короткую историю.</p>
   <div class="pullquote">Каждый кадр —<br>часть нашей истории.</div>
   <div class="page-no">05</div>
@@ -257,7 +270,7 @@ const pages = [
     <b>Как готовим</b>
     <p class="small">Собираемся на кухне, распределяем дела, пробуем на вкус и готовим так, чтобы всем досталась любимая часть.</p>
   </div>
-  <div class="photo placeholder" style="height:22%"></div>
+  <img class="photo recipe-photo" src="Изображение 114.jpeg" alt="Фото праздничного блюда">
   <div class="page-no">08</div>
 </section>`,
 
